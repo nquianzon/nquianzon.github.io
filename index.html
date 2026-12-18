@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicholas Quianzon | Aerospace Engineering Portfolio</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="description" content="Aerospace engineering student at Georgia Tech. Formula SAE aerodynamics, hypersonics research, and aircraft trajectory prediction.">
+<!-- Link preview (LinkedIn, iMessage, Slack). URLs assume the site is published at https://nquianzon.github.io/ -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nquianzon.github.io/">
+<meta property="og:title" content="Nicholas Quianzon | Aerospace Engineering Portfolio">
+<meta property="og:description" content="Aerospace engineering student at Georgia Tech. Formula SAE aerodynamics, hypersonics research, and aircraft trajectory prediction.">
+<meta property="og:image" content="https://nquianzon.github.io/images/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nicholas Quianzon, aerospace engineering student at Georgia Tech">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script>
+  // Apply the saved theme before paint so the page doesn't flash.
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #000; --grid: rgba(255,255,255,.09); --card: #020617; --card-line: #1e293b;
+    --ink: #e5e7eb; --head: #f8fafc; --muted: #94a3b8; --soft: #cbd5f5;
+    --frame: rgba(255,255,255,.75); --blue: #3b82f6; --gold: #b3a369;
+    --nav-bg: rgba(2,6,23,.7); --nav-line: rgba(148,163,184,.25);
+  }
+  html.light {
+    --bg: #f8fafc; --grid: rgba(15,23,42,.07); --card: #fff; --card-line: #e2e8f0;
+    --ink: #1e293b; --head: #0f172a; --muted: #64748b; --soft: #334155;
+    --frame: rgba(15,23,42,.6); --nav-bg: rgba(255,255,255,.8); --nav-line: rgba(100,116,139,.3);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--ink); font: 300 16px/1.7 "IBM Plex Sans", system-ui, sans-serif;
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 55px 55px;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { color: var(--head); font-weight: 700; margin: 0; line-height: 1.25; }
+  svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Fixed chrome: name box, nav pill, theme toggle */
+  .brand {
+    position: fixed; top: 16px; left: 16px; z-index: 20; padding: 8px 14px;
+    border: 1.5px solid var(--frame); background: var(--bg); color: var(--head); font-weight: 700;
+  }
+  nav {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 20;
+    display: flex; gap: 4px; padding: 8px 12px; border-radius: 4px;
+    background: var(--nav-bg); border: 1px solid var(--nav-line); backdrop-filter: blur(10px);
+  }
+  nav a { padding: 8px 14px; border-radius: 4px; font-weight: 500; font-size: 15px; color: var(--head); }
+  nav a:hover { background: rgba(59,130,246,.15); }
+  .theme {
+    position: fixed; top: 16px; right: 24px; z-index: 20; width: 44px; height: 44px;
+    display: grid; place-items: center; cursor: pointer; color: var(--head);
+    background: var(--bg); border: 1px solid var(--nav-line); border-radius: 4px;
+  }
+  .to-top {
+    position: fixed; right: 32px; bottom: 32px; z-index: 20; width: 48px; height: 48px;
+    display: grid; place-items: center; border-radius: 4px; background: var(--blue); color: #fff;
+    font-size: 22px; opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; }
+
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 40px; }
+
+  /* Hero */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 600px) 420px; justify-content: space-between; align-items: center; gap: 48px; padding: 110px 80px 60px; max-width: 1360px; margin: 0 auto; }
+  .hero-box { border: 1px solid var(--frame); padding: 28px; }
+  .hero h1 { font-size: 48px; min-height: 1.25em; }
+  .hero h1 .caret { display: inline-block; width: 3px; height: .9em; margin-left: 4px; background: var(--head); vertical-align: -4px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero .status { font-weight: 700; color: var(--head); margin-top: 6px; }
+  .hero .tag { font-size: 20px; color: var(--soft); margin: 18px 0 0; }
+  .hero .icons { display: flex; gap: 14px; margin-top: 14px; color: var(--soft); }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--blue); color: #fff; font-weight: 500; padding: 12px 26px; border-radius: 4px; }
+  .btn:hover { filter: brightness(1.1); }
+  /* The two calls to action: big enough that they're the first thing you see. */
+  .btn.big { font-size: 20px; font-weight: 700; padding: 18px 38px; box-shadow: 0 8px 24px rgba(59,130,246,.35); transition: transform .2s, box-shadow .2s; }
+  .btn.big:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(59,130,246,.5); }
+  #about { padding-top: 40px; }
+  .social { display: flex; gap: 10px; margin-top: 24px; }
+  .social a { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 4px; color: var(--soft); }
+  .social a:hover { background: rgba(59,130,246,.15); color: var(--head); }
+  .headshot {
+    width: 420px; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; display: grid; place-items: center;
+    background: var(--card); border: 1px solid var(--card-line); color: var(--muted); font-size: 72px; font-weight: 700;
+  }
+  .headshot img { width: 100%; height: 100%; object-fit: cover; grid-area: 1 / 1; }
+  .headshot span { grid-area: 1 / 1; }
+
+  /* Sections */
+  section { padding: 90px 0 40px; scroll-margin-top: 40px; }
+  h2.title { font-size: 36px; text-align: center; margin-bottom: 48px; display: flex; justify-content: center; align-items: center; gap: 12px; }
+  h2.title svg.i { width: 26px; height: 26px; }
+  h3.sub { font-size: 26px; margin-bottom: 22px; display: flex; align-items: center; gap: 10px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .xp-skills { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; margin-top: 70px; }
+  .bio p { color: var(--soft); font-size: 17px; margin: 0 0 16px; }
+
+  .card { background: var(--card); border: 1px solid var(--card-line); border-radius: 4px; padding: 24px; }
+  .card h4 { margin: 0; color: var(--head); font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .card .line { color: var(--soft); margin-top: 6px; }
+  .card .when { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .with-logo { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .logo {
+    flex: none; width: 64px; height: 64px; border-radius: 8px; display: grid; place-items: center;
+    background: rgba(148,163,184,.12); color: var(--soft); font-weight: 700; font-size: 18px; overflow: hidden;
+  }
+  .logo img { width: 100%; height: 100%; object-fit: contain; grid-area: 1 / 1; }
+  .logo span { grid-area: 1 / 1; }
+  .logo.gt { background: #fff; width: 64px; }
+  .badge { font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 3px; color: #86efac; background: rgba(34,197,94,.12); border: 1px solid rgba(134,239,172,.4); }
+  html.light .badge { color: #15803d; }
+  .badge.wip { color: #fcd34d; background: rgba(245,158,11,.12); border-color: rgba(252,211,77,.4); }
+  html.light .badge.wip { color: #b45309; }
+
+  .timeline { position: relative; padding-left: 40px; display: grid; gap: 20px; }
+  .timeline::before { content: ""; position: absolute; left: 13px; top: 20px; bottom: 20px; width: 2px; background: var(--head); opacity: .8; }
+  .timeline .card { position: relative; }
+  .xp-link { display: flex; transition: border-color .2s, transform .2s; }
+  .xp-link:hover { border-color: var(--blue); transform: translateX(4px); }
+  .xp-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .timeline .card::before {
+    content: ""; position: absolute; left: -36px; top: 26px; width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid var(--muted); background: var(--bg);
+  }
+  .skills { display: grid; gap: 20px; }
+  .skills p { margin: 8px 0 0; color: var(--soft); }
+
+  /* 6/4-column grids so a short last row can sit centered under the full rows */
+  .projects { display: grid; grid-template-columns: repeat(6, 1fr); gap: 32px; }
+  .projects > .project { grid-column: span 2; }
+  .projects > .project:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
+  .projects > .project:nth-child(3n+1):last-child { grid-column: 3 / span 2; }
+  .project { display: flex; flex-direction: column; padding: 28px; }
+  .project h4 { font-size: 21px; }
+  .project .line { font-size: 15px; color: var(--muted); }
+  .shot {
+    margin: 18px auto 0; width: 100%; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden;
+    display: grid; place-items: center; background: linear-gradient(135deg, #0f1d3d, #0b1222);
+    color: #64748b; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; grid-area: 1 / 1; }
+  .shot span { grid-area: 1 / 1; }
+  details { margin-top: 16px; font-size: 15px; color: var(--soft); }
+  summary { cursor: pointer; color: var(--blue); font-weight: 500; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: " +"; }
+  details[open] summary::after { content: " \2212"; }
+  details p { margin: 10px 0 0; }
+  .tools { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .res-link { margin-top: 12px; align-self: flex-start; color: var(--blue); font-size: 14px; font-weight: 500; }
+  .res-link:hover { text-decoration: underline; }
+
+  .contact { text-align: center; padding-bottom: 120px; }
+  .contact p { color: var(--soft); font-size: 18px; max-width: 34em; margin: 0 auto 26px; }
+  .contact .social { justify-content: center; }
+
+  .fade { opacity: 0; transform: translateY(16px); transition: opacity .6s, transform .6s; }
+  .fade.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; transition: none; } .caret { display: none; } }
+
+  @media (max-width: 1100px) {
+    .projects { grid-template-columns: repeat(4, 1fr); }
+    .projects > .project:nth-child(n):nth-last-child(n) { grid-column: span 2; }
+    .projects > .project:nth-child(odd):last-child { grid-column: 2 / span 2; }
+    .hero { grid-template-columns: 1fr 320px; padding: 110px 40px 60px; }
+    .headshot { width: 320px; }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    .hero { grid-template-columns: 1fr; padding: 100px 18px 40px; }
+    .headshot { width: 100%; max-width: 320px; margin: 0 auto; }
+    .hero h1 { font-size: 36px; }
+    .two, .xp-skills, .projects { grid-template-columns: 1fr; }
+    .projects > .project:nth-child(n):nth-last-child(n) { grid-column: auto; }
+    .brand { display: none; }
+    nav { left: 16px; right: 72px; transform: none; overflow-x: auto; scrollbar-width: none; }
+    .two > *, .xp-skills > * { min-width: 0; }
+    nav a { padding: 8px 10px; }
+    .btn.big { flex: 1 1 100%; text-align: center; }
+  }
+</style>
+</head>
+<body id="top">
+
+<a class="brand" href="#top">Nicholas Quianzon</a>
+<nav>
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="resume.html">Resume</a>
+</nav>
+<button class="theme" id="theme" aria-label="Toggle light and dark mode">
+  <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<a class="to-top" id="toTop" href="#top" aria-label="Back to top">↑</a>
+
+<header class="hero">
+  <div class="hero-box">
+    <h1><span id="typed">Hi, I'm Nicholas.</span><span class="caret"></span></h1>
+    <div class="status">B.S. Aerospace Engineering | Georgia Tech | December 2028</div>
+    <p class="tag">Aerodynamic design for Formula SAE, hypersonics research, and Python tools built on flight data</p>
+    <div class="icons" aria-hidden="true">
+      <svg class="i" viewBox="0 0 24 24"><path d="M3 16h18l-2-5H7l-2-3H3zM6 16a2 2 0 1 0 4 0M15 16a2 2 0 1 0 4 0"/></svg>
+      <svg class="i" viewBox="0 0 24 24"><path d="M14 3c4 1 7 4 7 7l-8 8-7-7 8-8zM6 11l-3 3 4 1M13 18l-3 3-1-4M15 9h.01"/></svg>
+      <svg class="i" viewBox="0 0 24 24"><path d="M21 14v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V7l-8 5v2l8-2.5V17l-2 1.5V20l3.5-1 3.5 1v-1.5L13 17v-5.5z"/></svg>
+      <svg class="i" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+    </div>
+    <div class="btns">
+      <a class="btn big" href="#projects">Projects &darr;</a>
+      <a class="btn big" href="resume.html">Resume</a>    </div>
+    <div class="social">
+      <a href="mailto:nicholas.quianzon@gmail.com" aria-label="Email">
+        <svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      <a href="https://www.linkedin.com/in/nicholas-quianzon/" target="_blank" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg></a>
+    </div>
+  </div>
+  <div class="headshot"><img src="images/headshot.jpg" alt="Nicholas Quianzon"></div>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <h2 class="title fade">About Me
+      <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></h2>
+
+    <div class="two">
+      <div class="bio fade">
+        <h3 class="sub">Bio</h3>
+        <p>I'm an aerospace engineering student in the Georgia Tech Honors Program, from Washington, DC. Two of my biggest passions are aviation and F1, and most of my engineering work so far has grown out of them.</p>
+        <p>I've logged over 100 hours flying a Cessna 172, and I'm on the aerodynamics subteam of HyTech Racing, our Formula SAE team. There, I design surfaces in CATIA and check them in ANSYS Fluent, then help lay up the final parts in carbon fiber and fiberglass. This fall I joined the Hypersonics VIP, where I size thermal protection systems with NASA software and help evaluate making HARLEM, an open carbon-phenolic ablator, at Georgia Tech. Outside of class, I learned Python by building a program that tracks the planes around DC and predicts where each one will be 30 seconds later.</p>
+      </div>
+      <div class="fade">
+        <h3 class="sub">Education
+          <svg class="i" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg></h3>
+        <div class="card with-logo">
+          <div>
+            <h4>Georgia Institute of Technology</h4>
+            <div class="line">B.S. Aerospace Engineering<br>Honors Program</div>
+            <div class="line" style="margin-top:14px">GPA: 3.93 / 4.00</div>
+            <div class="when">Graduating December 2028</div>
+          </div>
+          <div class="logo gt"><img src="images/gt-logo.png" alt="Georgia Tech logo"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="xp-skills">
+      <div>
+        <h3 class="sub fade">Experience
+          <svg class="i" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></svg></h3>
+        <div class="timeline">
+          <a class="card with-logo fade xp-link" href="resume.html#hytech-racing">
+            <div>
+              <h4>HyTech Racing <span class="badge">Current</span></h4>
+              <div class="line">Aerodynamics subteam. Led the HTX diffuser optimization and now design HT11's front wing, bodywork and underbody.</div>
+              <div class="when">August 2025 - Present</div>
+            </div>
+            <div class="logo"><img src="images/hytech-logo.png" alt="" onerror="this.remove()"><span>HT</span></div>
+          </a>
+          <a class="card with-logo fade xp-link" href="resume.html#hypersonics-vip">
+            <div>
+              <h4>Hypersonics VIP <span class="badge">Current</span></h4>
+              <div class="line">Thermal Protection Systems subteam. Size candidate heat shields with NASA's TPSSizer, CBAero and FIAT.</div>
+              <div class="when">August 2026 - Present</div>
+            </div>
+            <div class="logo"><img src="images/vip-logo.png" alt="" onerror="this.remove()"><span>VIP</span></div>
+          </a>
+          <a class="card with-logo fade xp-link" href="resume.html#flight-training">
+            <div>
+              <h4>Student Pilot <span class="badge">Current</span></h4>
+              <div class="line">100+ hours in a Cessna 172M inside the DC SFRA. Passed the FAA Private Pilot knowledge exam.</div>
+              <div class="when">July 2022 - Present</div>
+            </div>
+            <div class="logo"><svg class="i" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M21 14v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V7l-8 5v2l8-2.5V17l-2 1.5V20l3.5-1 3.5 1v-1.5L13 17v-5.5z"/></svg></div>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="sub fade">Skills
+          <svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18"/></svg></h3>
+        <div class="skills">
+          <div class="card fade"><h4>CAD</h4><p>CATIA, SolidWorks</p></div>
+          <div class="card fade"><h4>Simulation</h4><p>ANSYS Fluent (CFD), TPSSizer, CBAero, FIAT</p></div>
+          <div class="card fade"><h4>Programming &amp; Analysis</h4><p>Python, PyTorch, pandas, MATLAB, Linux, Git</p></div>
+          <div class="card fade"><h4>Fabrication</h4><p>Composite wet layup (carbon fiber, fiberglass), 3D printing</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="title fade">Projects
+      <svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></h2>
+    <!-- Each card shows images/<name>.jpg if the file exists, otherwise a placeholder. -->
+    <div class="projects">
+
+      <article class="card project fade">
+        <h4>HT11 Front Wing Redesign <span class="badge wip">In progress</span></h4>
+        <div class="line">Redesigning the rear two elements of HyTech's three-element front wing in CATIA and ANSYS Fluent</div>
+        <a class="shot" href="project-front-wing.html"><img src="images/fw-cpt-card.png" alt="Total pressure contour around the three-element front wing" onerror="this.remove()"></a>
+        <div class="tools">CATIA / 3DEXPERIENCE · ANSYS Fluent</div>
+        <a class="res-link" href="project-front-wing.html">Read the project &rarr;</a>
+      </article>
+
+      <article class="card project fade">
+        <h4>Heat Shield Sizing</h4>
+        <div class="line">Got NASA's heat-shield toolchain running for our team, then sized a hypersonic test satellite's heat shield and planned its dips into the atmosphere</div>
+        <a class="shot" href="project-hypersat.html"><img src="images/hs-peak-heating.png" alt="Peak heating over one atmospheric dip on Hypersat's surface" onerror="this.remove()"></a>
+        <div class="tools">CBAero · TPSSizer · FIAT · SolidWorks · Python</div>
+        <a class="res-link" href="project-hypersat.html">Read the project &rarr;</a>
+      </article>
+
+      <article class="card project fade">
+        <h4>Making HARLEM at Georgia Tech</h4>
+        <div class="line">Team plan to fabricate HARLEM, an openly documented carbon-phenolic ablator, in a Georgia Tech lab</div>
+        <a class="shot" href="project-harlem.html"><img src="images/harlem-process.png" alt="HARLEM processing steps and a finished ablator sample" onerror="this.remove()"></a>
+        <div class="tools">Ablative TPS · Carbon-phenolic composites</div>
+        <a class="res-link" href="project-harlem.html">Read the project &rarr;</a>
+      </article>
+
+      <article class="card project fade">
+        <h4>DC Air Traffic Tracker</h4>
+        <div class="line">Live ADS-B tracker over my house with a PyTorch model that predicts each plane 30 seconds ahead, plus live ATC radio transcription</div>
+        <a class="shot" href="project-adsb.html"><img src="images/adsb-dashboard.png" alt="Live map of DC air traffic with prediction lines" onerror="this.remove()"><span>Flight map</span></a>
+        <div class="tools">Python · PyTorch · Whisper · Leaflet</div>
+        <a class="res-link" href="project-adsb.html">Read the project &rarr;</a>
+      </article>
+
+      <article class="card project fade">
+        <h4>WithinReach (HackMIT 2026)</h4>
+        <div class="line">Assistive feeding robot arm. I wrote the gravity model and controller that hold the real arm within 0.5 cm</div>
+        <a class="shot" href="project-withinreach.html"><img src="images/withinreach-arm.jpg" alt="The OpenYAM robot arm used for WithinReach" onerror="this.remove()"></a>
+        <div class="tools">Python · MuJoCo · Robot control</div>
+        <a class="res-link" href="project-withinreach.html">Read the project &rarr;</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="title fade">Contact
+      <svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></h2>
+    <p class="fade">I'm a U.S. citizen looking for an internship in aerospace engineering. Email is the best way to reach me.</p>
+    <div class="social fade">
+      <a href="mailto:nicholas.quianzon@gmail.com" aria-label="Email">
+        <svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      <a href="https://www.linkedin.com/in/nicholas-quianzon/" target="_blank" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg></a>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Theme toggle, remembered between visits.
+  document.getElementById('theme').onclick = () => {
+    const light = document.documentElement.classList.toggle('light');
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+  };
+
+  // Back-to-top button appears after the hero.
+  const toTop = document.getElementById('toTop');
+  addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > innerHeight * 0.6), { passive: true });
+
+  // Fade sections in as they scroll into view.
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  }), { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  // Type out the greeting once (skipped for reduced motion; the text is in the HTML either way).
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const el = document.getElementById('typed'), text = el.textContent;
+    el.textContent = '';
+    [...text].forEach((ch, i) => setTimeout(() => el.textContent += ch, 300 + i * 70));
+  }
+</script>
+</body>
+</html>
